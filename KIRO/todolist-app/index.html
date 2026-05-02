@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todolist</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>Todolist</h1>
+      </header>
+
+      <section class="input-section">
+        <input type="text" id="todo-input" placeholder="Tambah tugas baru..." />
+        <button id="add-btn" class="btn btn--primary">Tambah</button>
+        <p id="input-error" class="error-msg hidden"></p>
+      </section>
+
+      <section class="summary-section">
+        <span id="active-count">0 tugas aktif</span>
+        <button id="clear-completed-btn" disabled>Hapus Selesai</button>
+      </section>
+
+      <section class="filter-section">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="active">Aktif</button>
+        <button class="filter-btn" data-filter="completed">Selesai</button>
+      </section>
+
+      <ul id="todo-list">
+        <!-- Item dirender secara dinamis -->
+      </ul>
+
+      <p id="empty-msg" class="hidden">Belum ada tugas.</p>
+      <p id="storage-warning" class="hidden alert alert--warning">Peringatan: localStorage tidak tersedia. Data tidak akan tersimpan secara permanen.</p>
+    </div>
+
+    <script src="app.js" defer></script>
+    <script src="test.js"></script>
+  </body>
+</html>

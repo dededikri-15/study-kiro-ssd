@@ -1,0 +1,601 @@
+/* ===========================
+   CSS Custom Properties
+   =========================== */
+:root {
+  /* Warna Neobrutalism */
+  --color-primary: #facc15;        /* Kuning terang — aksen utama */
+  --color-primary-hover: #eab308;  /* Kuning lebih gelap saat hover */
+  --color-danger: #ff4d6d;         /* Merah muda — hapus/bahaya */
+  --color-danger-hover: #e63956;
+  --color-success: #00c853;        /* Hijau neon — simpan/selesai */
+  --color-text: #000000;           /* Teks utama selalu hitam */
+  --color-text-muted: #444444;
+  --color-bg: #fffbeb;             /* Krem/putih hangat — background halaman */
+  --color-card: #ffffff;           /* Putih bersih — kartu todo */
+  --color-border: #000000;         /* Border selalu hitam */
+
+  /* Warna peringatan (warning) */
+  --color-warning: #f59e0b;        /* Amber — latar belakang peringatan */
+  --color-warning-hover: #d97706;  /* Amber lebih gelap saat hover */
+
+  /* Token Neobrutalism */
+  --border: 2.5px solid #000;
+  --border-thick: 4px solid #000;
+  --shadow: 4px 4px 0px #000;
+  --shadow-sm: 3px 3px 0px #000;
+  --shadow-hover: 2px 2px 0px #000;
+
+  /* Spacing & bentuk */
+  --radius: 4px;   /* Sudut sedikit rounded, bukan bulat penuh */
+  --radius-sm: 2px;
+  --transition: 0.1s ease;
+}
+
+/* ===========================
+   Utilitas
+   =========================== */
+.hidden {
+  display: none !important;
+}
+
+/* ===========================
+   Reset & Base
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), opacity var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+
+input[type="text"] {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+input[type="text"]:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary);
+  outline: none;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===========================
+   Header
+   =========================== */
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+/* ===========================
+   Alert
+   =========================== */
+.alert {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: var(--border-thick);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+}
+
+.alert--warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+/* ===========================
+   Input Section
+   =========================== */
+.input-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--color-card);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+#todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 0.9375rem;
+  background: var(--color-card);
+  color: var(--color-text);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+#todo-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary);
+  outline: none;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+.btn {
+  padding: 10px 18px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+  border: var(--border);
+  box-shadow: var(--shadow);
+  transition: background-color var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn--primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background-color: var(--color-danger-hover);
+}
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ===========================
+   Error Message
+   =========================== */
+.error-msg {
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  margin-top: 6px;
+}
+
+/* ===========================
+   Summary Section
+   =========================== */
+.summary-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  margin-bottom: 4px;
+}
+
+.active-count {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ===========================
+   Filter Section
+   =========================== */
+.filter-section {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: var(--color-card);
+  color: var(--color-text-muted);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.filter-btn:hover:not(.active):not(:disabled) {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.filter-btn:active:not(.active):not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.filter-btn.active {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
+}
+
+/* ===========================
+   Todo List
+   =========================== */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===========================
+   Todo Item
+   =========================== */
+.todo-item {
+  background: var(--color-card);
+  border: var(--border-thick);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.todo-item:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+
+/* Animasi slideIn hanya untuk item yang baru ditambahkan */
+.todo-item--new {
+  animation: slideIn 0.2s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* View mode */
+.todo-view {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-title {
+  flex: 1;
+  font-size: 0.9375rem;
+  word-break: break-word;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.todo-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* Edit mode */
+.todo-edit {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 0.9375rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.edit-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary);
+  outline: none;
+}
+
+.btn--save {
+  background-color: var(--color-success);
+  color: var(--color-text);
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.btn--save:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+
+.btn--save:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn--cancel {
+  background-color: var(--color-card);
+  color: var(--color-text);
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.btn--cancel:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow);
+}
+
+.btn--cancel:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.edit-error {
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+  margin-top: 2px;
+}
+
+/* ===========================
+   Empty Message
+   =========================== */
+.empty-msg {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  padding: 32px 0;
+}
+
+/* ===========================
+   Responsif
+   =========================== */
+@media (max-width: 480px) {
+  /* Body */
+  body {
+    padding: 16px 12px 32px;
+    font-size: 0.9375rem;
+  }
+
+  /* Header */
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  /* App container */
+  .app-container {
+    padding: 0 4px;
+  }
+
+  /* Input section — stack vertically */
+  .input-section {
+    flex-direction: column;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  #todo-input {
+    width: 100%;
+    min-height: 44px; /* touch target */
+    font-size: 1rem;
+  }
+
+  #add-btn {
+    width: 100%;
+    min-height: 44px; /* touch target */
+    font-size: 0.9375rem;
+  }
+
+  /* Summary section — wrap if needed */
+  .summary-section {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 2px;
+  }
+
+  #clear-completed-btn {
+    min-height: 44px; /* touch target */
+    font-size: 0.8125rem;
+    padding: 8px 14px;
+  }
+
+  /* Filter section — wrap buttons */
+  .filter-section {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    flex: 1;
+    min-height: 44px; /* touch target */
+    font-size: 0.875rem;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  /* Todo item — reduce shadow */
+  .todo-item {
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .todo-item:hover {
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Todo view — keep action buttons accessible */
+  .todo-view {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .todo-title {
+    font-size: 0.9375rem;
+  }
+
+  .todo-actions {
+    gap: 4px;
+  }
+
+  .todo-actions .edit-btn,
+  .todo-actions .delete-btn {
+    min-height: 44px; /* touch target */
+    min-width: 44px;
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+
+  /* Todo edit — stack input and buttons */
+  .todo-edit {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .edit-input {
+    width: 100%;
+    min-height: 44px; /* touch target */
+    font-size: 1rem;
+  }
+
+  .btn--save,
+  .btn--cancel {
+    min-height: 44px; /* touch target */
+    font-size: 0.875rem;
+    padding: 8px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Alert */
+  .alert {
+    font-size: 0.8125rem;
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+  }
+}
